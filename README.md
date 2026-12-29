@@ -2,13 +2,21 @@
 
 # K1 · FetchMan 보행과 XR-1 양팔 제어
 
-## 코드 개요
+## 언제 사용하나요?
 
-선반까지 걸어간 K1이 상자를 양손으로 들어 테이블까지 운반하는 MuJoCo 실험입니다. 저는 FetchMan의 이동 목표와 XR-1의 팔 제어를 연결하고, 보행에서 파지로 넘어갈 때 몸체 속도와 발 접촉을 확인했습니다. 
+K1 휴머노이드가 선반까지 걸어간 뒤 상자를 양손으로 들어 테이블까지 옮기는 MuJoCo 실험입니다. 보행에서 파지로 제어를 넘길 때 로봇 자세가 바뀌지 않도록 두 모델의 관절 표현을 맞춥니다.
 
-**주요 기여** · 보행 정책과 팔 정책의 관절 순서가 달라 이름으로 23개 각도를 변환했습니다. 누락·중복 관절과 잘못된 발 접촉 값을 검사합니다.
+> **예시** · 보행 모델에서 두 번째 값은 왼쪽 고관절의 좌우 기울기입니다. 팔 제어 모델은 같은 자리에 오른쪽 고관절의 앞뒤 각도를 기대합니다. 배열을 그대로 넘기면 숫자는 정상이어도 다른 관절이 움직입니다.
 
-[`robot_state.py`](robot_state.py) · [`capture_handoff.py`](simulation/navigation/capture_handoff.py) · [`grasp_live.py`](simulation/manipulation/grasp_live.py) · [`check_results.py`](check_results.py)
+## 핵심 기능과 동작 원리
+
+| 기능별 코드 | 처리 방식과 결과 |
+| --- | --- |
+| [선반 접근](simulation/navigation/capture_handoff.py#L3-L13) | FetchMan이 영상으로 이동 목표를 예측하고 SONIC이 보행을 제어합니다. 파지 직전의 위치와 속도 등 시뮬레이터 상태를 저장합니다. |
+| [관절 변환](robot_state.py#L20-L27) | `xr1_joints()`가 23개 관절 이름을 대조합니다. 이름이 빠지거나 중복되면 변환을 중단합니다. |
+| [운반 평가](check_results.py#L10-L28) | XR-1이 양팔을 제어합니다. 상자를 들었는지, 운반 중 놓치지 않았는지, 내려놓은 뒤 안정적인지 나눠 기록합니다. |
+
+**주요 기여** · 보행과 양팔 제어를 연동하고 관절 변환을 검증했습니다. 고정 상자 10회 중 9회 들어 올렸고 5회 운반했으며 3회 안정적으로 내려놓았습니다.
 
 [아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
@@ -54,6 +62,13 @@ flowchart TB
     I -->|"9 of 10 lifted the box"| J
     J -->|"5 of 10 completed the carry"| K
 ```
+
+</details>
+
+<details>
+<summary>Source files</summary>
+
+[`robot_state.py`](robot_state.py) · [`capture_handoff.py`](simulation/navigation/capture_handoff.py) · [`grasp_live.py`](simulation/manipulation/grasp_live.py) · [`check_results.py`](check_results.py)
 
 </details>
 

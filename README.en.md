@@ -2,13 +2,21 @@
 
 # K1 · FetchMan locomotion and XR-1 arm control
 
-## Code overview
+## When to use it
 
-I integrated visual approach and two-arm box handling in MuJoCo. FetchMan predicts local waypoints, SONIC drives the gait and XR-1 controls the arms. I checked body speed and foot contact before handing control to the arms.
+In this MuJoCo task, K1 walks to a shelf, lifts a box with both hands and carries it to a table. Walking and grasping use different joint orders, so the handoff must preserve the physical pose.
 
-**Contribution** · I mapped 23 joint angles by name between locomotion and manipulation. The conversion checks joint identity, duplicate names and foot contact flags.
+> **Example** · The second walking input is left hip roll. The arm controller expects right hip pitch in that slot. Copying the array directly would send a valid angle to the wrong joint.
 
-[`robot_state.py`](robot_state.py) · [`capture_handoff.py`](simulation/navigation/capture_handoff.py) · [`grasp_live.py`](simulation/manipulation/grasp_live.py) · [`check_results.py`](check_results.py)
+## How it works
+
+| Source by feature | What the code does |
+| --- | --- |
+| [Approach](simulation/navigation/capture_handoff.py#L3-L13) | FetchMan predicts where to walk and SONIC controls the gait. Save the simulation state, including positions and velocities, just before grasping. |
+| [Hand off](robot_state.py#L20-L27) | `xr1_joints()` reorders 23 angles by name. Missing or duplicate joints stop the conversion. |
+| [Evaluate](check_results.py#L10-L28) | XR-1 controls the arms. Score lift, retention during transport and stable placement separately. |
+
+**My contribution** · I integrated locomotion and arm control and tested the joint conversion. In ten stationary-box trials, K1 lifted nine boxes, carried five and placed three stably.
 
 [Architecture](#system-architecture) · [Quick start](#quick-start)
 
@@ -54,6 +62,13 @@ flowchart TB
     I -->|"9 of 10 lifted the box"| J
     J -->|"5 of 10 completed the carry"| K
 ```
+
+</details>
+
+<details>
+<summary>Source files</summary>
+
+[`robot_state.py`](robot_state.py) · [`capture_handoff.py`](simulation/navigation/capture_handoff.py) · [`grasp_live.py`](simulation/manipulation/grasp_live.py) · [`check_results.py`](check_results.py)
 
 </details>
 
