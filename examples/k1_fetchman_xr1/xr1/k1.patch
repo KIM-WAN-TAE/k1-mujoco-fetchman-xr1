@@ -1,0 +1,27 @@
+--- a/xr1/mibot/models/VLA/XR1.py
++++ b/xr1/mibot/models/VLA/XR1.py
+@@ -201,10 +201,13 @@
+         freq_excluded_dims=None,
+         ffn_gradient_checkpointing=True,
+         async_train=True,
++        action_dim=60,
++        state_dim=60,
++        action_length=30,
+     ):
+         super().__init__()
+-        self.state_shape = (1, 60)
+-        self.action_shape = (30, 60)
++        self.state_shape = (1, state_dim)
++        self.action_shape = (action_length, action_dim)
+         self.freq_coefficient = float(freq_coefficient)
+         self.freq_excluded_dims = list([17, 18, 19] if freq_excluded_dims is None else freq_excluded_dims)
+         self.ffn_gradient_checkpointing = bool(ffn_gradient_checkpointing)
+@@ -220,7 +223,7 @@
+         config = Qwen3VLConfig.from_pretrained("Qwen/Qwen3-VL-4B-Instruct")
+         self.vlm = Qwen3VLForConditionalGeneration._from_config(
+             config,
+-            attn_implementation="flash_attention_2",
++            attn_implementation="sdpa",
+             dtype=torch.bfloat16,
+         ).train()
+         self.vlm.model.get_input_embeddings().requires_grad_(False)

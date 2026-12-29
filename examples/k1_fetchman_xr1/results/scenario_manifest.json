@@ -1,0 +1,149 @@
+{
+  "seed": 2026121010,
+  "model_sha256": "7a5183b7aede56aa99e0fea505d37f750d20105ed8fa424c9107f28ebc233442",
+  "model_step": 3400,
+  "scene": "scene_gantry.xml",
+  "cases": [
+    {
+      "case": 1,
+      "region": "center",
+      "box_world_y_m": -0.4279149793879191,
+      "score_goal_world_m": [
+        -1.845,
+        -0.4189149793879191
+      ],
+      "score_yaw_deg": -176.80507464594726,
+      "scoring_ref_episodes": [
+        2,
+        3
+      ]
+    },
+    {
+      "case": 2,
+      "region": "center",
+      "box_world_y_m": -0.3660898077111345,
+      "score_goal_world_m": [
+        -1.8483175938624201,
+        -0.3537722138487143
+      ],
+      "score_yaw_deg": -176.42525513838925,
+      "scoring_ref_episodes": [
+        8,
+        9
+      ]
+    },
+    {
+      "case": 3,
+      "region": "center",
+      "box_world_y_m": -0.324286211709857,
+      "score_goal_world_m": [
+        -1.8508007130826836,
+        -0.30948549862717345
+      ],
+      "score_yaw_deg": -176.61328579448778,
+      "scoring_ref_episodes": [
+        12,
+        13
+      ]
+    },
+    {
+      "case": 4,
+      "region": "center",
+      "box_world_y_m": -0.2932945071680118,
+      "score_goal_world_m": [
+        -1.839295909678063,
+        -0.28581559792052835
+      ],
+      "score_yaw_deg": -178.65658713102744,
+      "scoring_ref_episodes": [
+        15,
+        16
+      ]
+    },
+    {
+      "case": 5,
+      "region": "center",
+      "box_world_y_m": -0.23217847192870705,
+      "score_goal_world_m": [
+        -1.849381800253597,
+        -0.2187966716751099
+      ],
+      "score_yaw_deg": -176.85155730853717,
+      "scoring_ref_episodes": [
+        21,
+        22
+      ]
+    },
+    {
+      "case": 6,
+      "region": "right",
+      "box_world_y_m": -0.09110399940379418,
+      "score_goal_world_m": [
+        -1.845,
+        -0.08210399940379419
+      ],
+      "score_yaw_deg": -176.80354476126934,
+      "scoring_ref_episodes": [
+        27,
+        28
+      ]
+    },
+    {
+      "case": 7,
+      "region": "right",
+      "box_world_y_m": -0.04263458195997566,
+      "score_goal_world_m": [
+        -1.8381885467922299,
+        -0.03545096948204771
+      ],
+      "score_yaw_deg": -178.92383070747522,
+      "scoring_ref_episodes": [
+        31,
+        32
+      ]
+    },
+    {
+      "case": 8,
+      "region": "right",
+      "box_world_y_m": 0.03010174808349017,
+      "score_goal_world_m": [
+        -1.846279449387279,
+        0.03952823121258314
+      ],
+      "score_yaw_deg": -177.06823730065489,
+      "scoring_ref_episodes": [
+        37,
+        38
+      ]
+    },
+    {
+      "case": 9,
+      "region": "right",
+      "box_world_y_m": 0.07180715449665345,
+      "score_goal_world_m": [
+        -1.8367435908655525,
+        0.08234560930333856
+      ],
+      "score_yaw_deg": -177.55769314916435,
+      "scoring_ref_episodes": [
+        40,
+        41
+      ]
+    },
+    {
+      "case": 10,
+      "region": "right",
+      "box_world_y_m": 0.1421929258257847,
+      "score_goal_world_m": [
+        -1.8335501506539276,
+        0.148139632666832
+      ],
+      "score_yaw_deg": 179.89050021227445,
+      "scoring_ref_episodes": [
+        45,
+        46
+      ]
+    }
+  ],
+  "scope": "Five center and five right static box positions freshly sampled within observed spans, held fixed during each trial. Targets are interpolated for scoring only. No waypoint/yaw is supplied to the controller."
+}

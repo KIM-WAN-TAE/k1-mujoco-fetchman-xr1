@@ -1,0 +1,11 @@
+case,approach,approach_error_cm,carry,first_failure,forward_candidate_count,process_error,sonic_realign_executed,stable_release_s,xr1_grasp,xr1_table,xr1_table_attempts,xr1_table_first_pass
+1,True,1.3715801280200113,True,no_stable_release_on_table,8,,False,0.0,True,False,1,False
+2,True,0.962439969081187,True,,2,,False,0.5,True,True,1,False
+3,True,1.6703001813694287,True,,5,,False,0.5,True,True,1,False
+4,True,0.2116999506081388,False,learned_arrival_timeout,,,,,True,,,
+5,True,1.5860487095246252,True,,1,,False,0.5,True,True,1,True
+6,True,0.26140094411116044,False,outside loaded safety corridor,,,,,True,,,
+7,True,1.189457414419224,True,no_stable_release_on_table,8,,False,0.0,True,False,1,False
+8,True,3.9241741209938295,,no_sustained_two_hand_lift,,,,,False,,,
+9,True,1.3404667041037646,False,airborne bilateral grip lost during transport,,,,,True,,,
+10,True,0.21986629826711346,False,airborne bilateral grip lost during transport,,,,,True,,,

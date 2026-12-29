@@ -1,0 +1,10 @@
+data/
+outputs/
+downloads/
+xr1_data
+.extract.*/
+.venv/
+.venv-xr1/
+__pycache__/
+*.part-*
+external/

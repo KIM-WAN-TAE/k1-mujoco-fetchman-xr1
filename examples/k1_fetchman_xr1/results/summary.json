@@ -1,0 +1,140 @@
+{
+  "complete": true,
+  "planned": 10,
+  "evaluated": 10,
+  "passed": {
+    "approach": 10,
+    "xr1_grasp": 9,
+    "carry": 5,
+    "xr1_table": 3,
+    "xr1_table_first_pass": 1
+  },
+  "process_errors": 0,
+  "cases": [
+    {
+      "case": 1,
+      "approach": true,
+      "xr1_grasp": true,
+      "carry": true,
+      "first_failure": "no_stable_release_on_table",
+      "process_error": null,
+      "xr1_table": false,
+      "approach_error_cm": 1.3715801280200113,
+      "forward_candidate_count": 8,
+      "sonic_realign_executed": false,
+      "xr1_table_first_pass": false,
+      "xr1_table_attempts": 1,
+      "stable_release_s": 0.0
+    },
+    {
+      "case": 2,
+      "approach": true,
+      "xr1_grasp": true,
+      "carry": true,
+      "first_failure": null,
+      "process_error": null,
+      "xr1_table": true,
+      "approach_error_cm": 0.962439969081187,
+      "forward_candidate_count": 2,
+      "sonic_realign_executed": false,
+      "xr1_table_first_pass": false,
+      "xr1_table_attempts": 1,
+      "stable_release_s": 0.5
+    },
+    {
+      "case": 3,
+      "approach": true,
+      "xr1_grasp": true,
+      "carry": true,
+      "first_failure": null,
+      "process_error": null,
+      "xr1_table": true,
+      "approach_error_cm": 1.6703001813694287,
+      "forward_candidate_count": 5,
+      "sonic_realign_executed": false,
+      "xr1_table_first_pass": false,
+      "xr1_table_attempts": 1,
+      "stable_release_s": 0.5
+    },
+    {
+      "case": 4,
+      "approach": true,
+      "xr1_grasp": true,
+      "carry": false,
+      "first_failure": "learned_arrival_timeout",
+      "process_error": null,
+      "xr1_table": null,
+      "approach_error_cm": 0.2116999506081388
+    },
+    {
+      "case": 5,
+      "approach": true,
+      "xr1_grasp": true,
+      "carry": true,
+      "first_failure": null,
+      "process_error": null,
+      "xr1_table": true,
+      "approach_error_cm": 1.5860487095246252,
+      "forward_candidate_count": 1,
+      "sonic_realign_executed": false,
+      "xr1_table_first_pass": true,
+      "xr1_table_attempts": 1,
+      "stable_release_s": 0.5
+    },
+    {
+      "case": 6,
+      "approach": true,
+      "xr1_grasp": true,
+      "carry": false,
+      "first_failure": "outside loaded safety corridor",
+      "process_error": null,
+      "xr1_table": null,
+      "approach_error_cm": 0.26140094411116044
+    },
+    {
+      "case": 7,
+      "approach": true,
+      "xr1_grasp": true,
+      "carry": true,
+      "first_failure": "no_stable_release_on_table",
+      "process_error": null,
+      "xr1_table": false,
+      "approach_error_cm": 1.189457414419224,
+      "forward_candidate_count": 8,
+      "sonic_realign_executed": false,
+      "xr1_table_first_pass": false,
+      "xr1_table_attempts": 1,
+      "stable_release_s": 0.0
+    },
+    {
+      "case": 8,
+      "approach": true,
+      "xr1_grasp": false,
+      "carry": null,
+      "first_failure": "no_sustained_two_hand_lift",
+      "process_error": null,
+      "xr1_table": null,
+      "approach_error_cm": 3.9241741209938295
+    },
+    {
+      "case": 9,
+      "approach": true,
+      "xr1_grasp": true,
+      "carry": false,
+      "first_failure": "airborne bilateral grip lost during transport",
+      "process_error": null,
+      "xr1_table": null,
+      "approach_error_cm": 1.3404667041037646
+    },
+    {
+      "case": 10,
+      "approach": true,
+      "xr1_grasp": true,
+      "carry": false,
+      "first_failure": "airborne bilateral grip lost during transport",
+      "process_error": null,
+      "xr1_table": null,
+      "approach_error_cm": 0.21986629826711346
+    }
+  ]
+}

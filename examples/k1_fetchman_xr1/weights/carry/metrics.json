@@ -1,0 +1,47 @@
+{
+  "step": 1600,
+  "validation": {
+    "samples": 230,
+    "command_tape_samples": 131,
+    "waypoint_error_cm": [
+      0.5981067419052124,
+      0.8846774101257324
+    ],
+    "tape_waypoint_error_cm": [
+      0.5960981845855713,
+      0.9411609172821045
+    ],
+    "moving_waypoint_error_cm": [
+      0.6186918020248413,
+      0.8425414562225342
+    ],
+    "body_yaw_error_deg": [
+      1.5396912097930908,
+      1.4562242031097412
+    ],
+    "state_accuracy": 0.9956521987915039,
+    "table_goal_error_cm": 1.793931484222412
+  },
+  "held_out_test": {
+    "samples": 899,
+    "command_tape_samples": 502,
+    "waypoint_error_cm": [
+      0.6634417772293091,
+      1.1751501560211182
+    ],
+    "tape_waypoint_error_cm": [
+      0.6962471008300781,
+      1.2456632852554321
+    ],
+    "moving_waypoint_error_cm": [
+      0.6843405365943909,
+      1.2838411331176758
+    ],
+    "body_yaw_error_deg": [
+      1.727454662322998,
+      1.809304118156433
+    ],
+    "state_accuracy": 0.972191333770752,
+    "table_goal_error_cm": 2.2533206939697266
+  }
+}

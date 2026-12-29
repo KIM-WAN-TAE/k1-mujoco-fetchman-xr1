@@ -1,0 +1,35 @@
+{
+  "architecture": "k1_rgb_mask_dino_rolling_from_scratch_v1",
+  "initialization": "Fresh mask feature encoder, fusion, and waypoint, shelf, and phase heads. Existing generic DINO and separately trained box segmenter are frozen.",
+  "seed": 831,
+  "input": "unchanged full-color RGB observation pair, two aligned 120x160 binary masks, and 28-value proprioception",
+  "general_vision_encoder": "data/encoder",
+  "encoder_weights_sha256": "7f26eca3a281d7207d5513cdb7352274fff003198a56e114fbeb7285a29d83ea",
+  "history_s": 0.32,
+  "offsets_m": [
+    0.18,
+    0.36,
+    0.54
+  ],
+  "policy_reference_weights": null,
+  "distillation": false,
+  "detector_sha256": "f9595a77ab875c715ecda9df11762b6786756b0c9e128b190919850cb047ef11",
+  "label_source": "Original command supervision and recorded waypoint/yaw commands of 50 new center/right demonstrations; commands never enter model inputs",
+  "geometric_goal_projection": false,
+  "splits": {
+    "fit": 19559,
+    "validation": 1256,
+    "test": 2983
+  },
+  "optimization_steps": 3600,
+  "optimizer": "AdamW",
+  "scheduler": "OneCycleLR",
+  "dataset_episodes": 100,
+  "dataset_splits": {
+    "fit": 85,
+    "test": 10,
+    "validation": 5
+  },
+  "dataset_manifest_sha256": "36b601575c30fb58b49527a9df1124452d9ffe5529d38e3e1a58338476cd20c3",
+  "baseline_model_sha256": "a25ef4004257651b9afa145828881df283350ff587337fa41803bc618be22e6f"
+}

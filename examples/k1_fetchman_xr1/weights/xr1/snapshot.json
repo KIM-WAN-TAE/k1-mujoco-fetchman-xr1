@@ -1,0 +1,8 @@
+{
+  "step": 80000,
+  "variant": "A",
+  "checkpoint": "model.safetensors",
+  "checkpoint_sha256": "cd2a4161f3e1cd5b5d8dad1715461efc38578b7f13f8f9dc6062d3229ebdc015",
+  "dataset_sha256": "5638185b8b0d8e3944248c317441009ebe6b6cee3f9963c87e04132c43b3d0ad",
+  "fit_episodes": 100
+}

@@ -1,0 +1,499 @@
+{
+  "architecture": "k1_loaded_fetchman_local_waypoint_v1",
+  "dataset_sha256": "4295fdaf55b534ae59762b4146baa5e47ed088fb34ea3278027f82d6cd456d37",
+  "encoder_sha256": "7f26eca3a281d7207d5513cdb7352274fff003198a56e114fbeb7285a29d83ea",
+  "navigation_joint_order": [
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint",
+    "waist_yaw_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint"
+  ],
+  "episodes": [
+    {
+      "case": 0,
+      "split": "fit",
+      "n": 172,
+      "tape_rows": 491,
+      "tape_backed_samples": 123,
+      "tape_sha256": "fa6ad06766e438da066b1e20f3959eefdd0fb415693b33f7f3020dd0caef8ad5",
+      "source_episode": 89
+    },
+    {
+      "case": 1,
+      "split": "fit",
+      "n": 163,
+      "tape_rows": 455,
+      "tape_backed_samples": 114,
+      "tape_sha256": "50fac0a54445a3e23fc26163a4f7eb2132600a58fb1145448266c9d030aac27c",
+      "source_episode": 4104
+    },
+    {
+      "case": 2,
+      "split": "fit",
+      "n": 208,
+      "tape_rows": 434,
+      "tape_backed_samples": 109,
+      "tape_sha256": "ab1437cb79923e09e3f08f25a1dd394e3af19b58ae84a7600db1d59195c314cf",
+      "source_episode": 4105
+    },
+    {
+      "case": 3,
+      "split": "fit",
+      "n": 214,
+      "tape_rows": 459,
+      "tape_backed_samples": 115,
+      "tape_sha256": "646ae98ffd94586d05ca02d74622bba31283387969ae2d29638d6925b8aadfbc",
+      "source_episode": 4103
+    },
+    {
+      "case": 4,
+      "split": "fit",
+      "n": 219,
+      "tape_rows": 477,
+      "tape_backed_samples": 119,
+      "tape_sha256": "bee833d35024292af8bbdcbe672c30b127491594f18aa1ecc07a456800aba8d9",
+      "source_episode": 4110
+    },
+    {
+      "case": 5,
+      "split": "fit",
+      "n": 165,
+      "tape_rows": 460,
+      "tape_backed_samples": 115,
+      "tape_sha256": "3a703dec3febd7b250fe5c4372046e27aa1eda3804b95d79486c0c5b391cd884",
+      "source_episode": 700001
+    },
+    {
+      "case": 6,
+      "split": "fit",
+      "n": 178,
+      "tape_rows": 513,
+      "tape_backed_samples": 128,
+      "tape_sha256": "de06493bda320d4deacc5b774b7f7869d7e570e165c0d15929e536e5a6088fa6",
+      "source_episode": 80222
+    },
+    {
+      "case": 7,
+      "split": "test",
+      "n": 232,
+      "tape_rows": 532,
+      "tape_backed_samples": 133,
+      "tape_sha256": "8e97beb1bc0bd89b4b58caa9c99578273f9d3e384281d8b91199136e06dd289b",
+      "source_episode": 22302
+    },
+    {
+      "case": 8,
+      "split": "validation",
+      "n": 230,
+      "tape_rows": 524,
+      "tape_backed_samples": 131,
+      "tape_sha256": "80bbcc6f0b0dcd9b198a89d2ce5e417b5d0e870306f930bbaa32493efc5139a5",
+      "source_episode": 23420
+    },
+    {
+      "case": 9,
+      "split": "fit",
+      "n": 224,
+      "tape_rows": 499,
+      "tape_backed_samples": 125,
+      "tape_sha256": "5550837e8f5de9a6db01c2e3b4881e04bdf3ff3175045852e39eb7573aa5bb6a",
+      "source_episode": 22921
+    },
+    {
+      "case": 10,
+      "split": "fit",
+      "n": 205,
+      "tape_rows": 623,
+      "tape_backed_samples": 156,
+      "tape_sha256": "cb9343d60ad945ef467d8833a006bf4d8bffeaef918367dda50fc0b4afdda102",
+      "source_episode": 23700
+    },
+    {
+      "case": 11,
+      "split": "fit",
+      "n": 171,
+      "tape_rows": 486,
+      "tape_backed_samples": 122,
+      "tape_sha256": "36c6e05a3497075d8ebd2c0d4f666d8960e51963ebb49f7f5a371db2eedc2197",
+      "source_episode": 700125
+    },
+    {
+      "case": 12,
+      "split": "fit",
+      "n": 115,
+      "tape_rows": 458,
+      "tape_backed_samples": 115,
+      "tape_sha256": "a1e1c73cbcfa80a65a8513594605e15621c373dc603da57d977dd54aaeef0c79",
+      "source_episode": 700138
+    },
+    {
+      "case": 13,
+      "split": "fit",
+      "n": 111,
+      "tape_rows": 441,
+      "tape_backed_samples": 110,
+      "tape_sha256": "2d674e3eee5a6d8d89625c3eeb4a9328419b93eacd8e773b4ef7753a31e45425",
+      "source_episode": 23622
+    },
+    {
+      "case": 14,
+      "split": "fit",
+      "n": 220,
+      "tape_rows": 484,
+      "tape_backed_samples": 121,
+      "tape_sha256": "e695d3d00547a9bb5c2f216b3c9e524cb8e8cb5cc723a79383f502953c586fb7",
+      "source_episode": 700143
+    },
+    {
+      "case": 15,
+      "split": "fit",
+      "n": 211,
+      "tape_rows": 445,
+      "tape_backed_samples": 111,
+      "tape_sha256": "0bac3611171996224769ff10904543e34b91229b8bf7b876cd9b4a74d04d4133",
+      "source_episode": 25320
+    },
+    {
+      "case": 16,
+      "split": "test",
+      "n": 113,
+      "tape_rows": 451,
+      "tape_backed_samples": 113,
+      "tape_sha256": "ccc8302e21d68e0a70d30fcf14e91301e0d6209df9d4a44a0bacdc5fe6338ee1",
+      "source_episode": 700140
+    },
+    {
+      "case": 17,
+      "split": "fit",
+      "n": 206,
+      "tape_rows": 426,
+      "tape_backed_samples": 106,
+      "tape_sha256": "c84ebac32c4c105d3c9267ec02bfe433551beee2640b8b8927745ef7b1aa0395",
+      "source_episode": 700162
+    },
+    {
+      "case": 18,
+      "split": "fit",
+      "n": 222,
+      "tape_rows": 490,
+      "tape_backed_samples": 122,
+      "tape_sha256": "3564d1aaf4ee6999f2eccd85504b6086596b6773f54fcf99e27b0d1d3984079a",
+      "source_episode": 91400
+    },
+    {
+      "case": 19,
+      "split": "fit",
+      "n": 161,
+      "tape_rows": 446,
+      "tape_backed_samples": 112,
+      "tape_sha256": "d604c0bd970705fd6843a424799038ae25bf7b94e52d7085caefd1eca342b28d",
+      "source_episode": 90400
+    },
+    {
+      "case": 20,
+      "split": "fit",
+      "n": 115,
+      "tape_rows": 457,
+      "tape_backed_samples": 114,
+      "tape_sha256": "064e7b742f10bed7d4f7fcb76442c66cfd85b98067d4540004e0f3a849273a9c",
+      "source_episode": 700218
+    },
+    {
+      "case": 21,
+      "split": "fit",
+      "n": 223,
+      "tape_rows": 495,
+      "tape_backed_samples": 124,
+      "tape_sha256": "2457fe92e44882835e68806938236b51a7f7340de5acbb2b1fc13bedab471532",
+      "source_episode": 700221
+    },
+    {
+      "case": 22,
+      "split": "fit",
+      "n": 283,
+      "tape_rows": 535,
+      "tape_backed_samples": 134,
+      "tape_sha256": "13440eab26d6ab106621d84b627d49d0f0c72a17d66ad3a66c173995e35a5365",
+      "source_episode": 700225
+    },
+    {
+      "case": 23,
+      "split": "test",
+      "n": 326,
+      "tape_rows": 510,
+      "tape_backed_samples": 127,
+      "tape_sha256": "e55d01605271bce9e48784f83eed2b87d0f037a82397402fc04301a509bf7ebd",
+      "source_episode": 26721
+    },
+    {
+      "case": 24,
+      "split": "fit",
+      "n": 217,
+      "tape_rows": 470,
+      "tape_backed_samples": 117,
+      "tape_sha256": "2a503dfaa0348e613e0de5da6be2e90ab5cf38cfd6a231afc9224fffc3378ea6",
+      "source_episode": 26722
+    },
+    {
+      "case": 25,
+      "split": "fit",
+      "n": 113,
+      "tape_rows": 451,
+      "tape_backed_samples": 113,
+      "tape_sha256": "0b45a1ece91262730422b04a4f314f70b9a84f86246cbf010fe38faec4a47a56",
+      "source_episode": 700264
+    },
+    {
+      "case": 26,
+      "split": "fit",
+      "n": 109,
+      "tape_rows": 435,
+      "tape_backed_samples": 109,
+      "tape_sha256": "e0cea237bfc68f1c0638408a804d63986e89fcb335c9c12211df31ed3ae40c7c",
+      "source_episode": 27222
+    },
+    {
+      "case": 27,
+      "split": "fit",
+      "n": 292,
+      "tape_rows": 574,
+      "tape_backed_samples": 144,
+      "tape_sha256": "b3b86baabf2255355c5882806ec26f92c1e1e6988502704b73de72d951f7290d",
+      "source_episode": 700319
+    },
+    {
+      "case": 28,
+      "split": "fit",
+      "n": 297,
+      "tape_rows": 396,
+      "tape_backed_samples": 99,
+      "tape_sha256": "520c9948492506ed13e924e403439323c9c02c9099a458d232447e89af99f13c",
+      "source_episode": 700334
+    },
+    {
+      "case": 29,
+      "split": "fit",
+      "n": 171,
+      "tape_rows": 486,
+      "tape_backed_samples": 122,
+      "tape_sha256": "d8f6a7c0ee9d71b94aff608ac613c7e758042e9421bf9174236ff2f680499d42",
+      "source_episode": 700335
+    },
+    {
+      "case": 30,
+      "split": "fit",
+      "n": 236,
+      "tape_rows": 546,
+      "tape_backed_samples": 136,
+      "tape_sha256": "f896654dc50c05b59c47a7042ed1111d4d5486be718fc18595afbb60e2807bf5",
+      "source_episode": 700351
+    },
+    {
+      "case": 31,
+      "split": "fit",
+      "n": 213,
+      "tape_rows": 455,
+      "tape_backed_samples": 114,
+      "tape_sha256": "9f4cb5664cfec378238929835d64cacc6e2161c5a62f32f45129cdfc28d13c6c",
+      "source_episode": 27902
+    },
+    {
+      "case": 32,
+      "split": "fit",
+      "n": 294,
+      "tape_rows": 582,
+      "tape_backed_samples": 146,
+      "tape_sha256": "b23f2cc7d5b9ef181c31a38359f0436f3d5a9b97e613594a179a5a217e3d81f8",
+      "source_episode": 28122
+    },
+    {
+      "case": 33,
+      "split": "fit",
+      "n": 160,
+      "tape_rows": 441,
+      "tape_backed_samples": 110,
+      "tape_sha256": "986dd4195360ae068538f627a00ce511f9c3446993be15c423d5c50a16fe4534",
+      "source_episode": 28202
+    },
+    {
+      "case": 34,
+      "split": "fit",
+      "n": 255,
+      "tape_rows": 427,
+      "tape_backed_samples": 107,
+      "tape_sha256": "82da6a8c5407073ea3585920838f89299c0e7798ccdad51b1eb26496c72b405f",
+      "source_episode": 28324
+    },
+    {
+      "case": 35,
+      "split": "fit",
+      "n": 197,
+      "tape_rows": 392,
+      "tape_backed_samples": 98,
+      "tape_sha256": "393ecf1e64c4d3400fff5a37c9b86f19e81839fecffd6ce1023e7c8bcd5ade6f",
+      "source_episode": 700428
+    },
+    {
+      "case": 36,
+      "split": "fit",
+      "n": 222,
+      "tape_rows": 491,
+      "tape_backed_samples": 123,
+      "tape_sha256": "6ffa8b1afc06fc428df2b29961d08f6f2ce328c2954842abc41cae0a1d379a64",
+      "source_episode": 28721
+    },
+    {
+      "case": 37,
+      "split": "fit",
+      "n": 212,
+      "tape_rows": 449,
+      "tape_backed_samples": 112,
+      "tape_sha256": "c4f3dfa55bfba0464c0f528571cccb13fa86dec59de08cc34c61efc5ee1bf6b2",
+      "source_episode": 700455
+    },
+    {
+      "case": 38,
+      "split": "fit",
+      "n": 272,
+      "tape_rows": 494,
+      "tape_backed_samples": 123,
+      "tape_sha256": "27128caf9573ccbaaa1729a674ccd096929c4ad8cf1cb22e47da168c4dfa6260",
+      "source_episode": 700476
+    },
+    {
+      "case": 39,
+      "split": "fit",
+      "n": 167,
+      "tape_rows": 470,
+      "tape_backed_samples": 117,
+      "tape_sha256": "55ba2b1f8ce18fb2caef8126e99e80508f987d5ecbb26331102fb62bb7c1e1b9",
+      "source_episode": 700483
+    },
+    {
+      "case": 40,
+      "split": "fit",
+      "n": 202,
+      "tape_rows": 410,
+      "tape_backed_samples": 103,
+      "tape_sha256": "f2208cdb3c4226ebbd5a921a73bb90ae8228a1700323800eac91967bf143d0d3",
+      "source_episode": 700490
+    },
+    {
+      "case": 41,
+      "split": "fit",
+      "n": 228,
+      "tape_rows": 513,
+      "tape_backed_samples": 128,
+      "tape_sha256": "80b5b34177752d694f74faf72c9185e68b3b0da4c57ea681ed21959fbdc988a6",
+      "source_episode": 29320
+    },
+    {
+      "case": 42,
+      "split": "fit",
+      "n": 216,
+      "tape_rows": 468,
+      "tape_backed_samples": 117,
+      "tape_sha256": "3c46199d0b0b34316f1f4a200999b0232def034f3b846ab75766893310e8eca2",
+      "source_episode": 29423
+    },
+    {
+      "case": 43,
+      "split": "fit",
+      "n": 215,
+      "tape_rows": 464,
+      "tape_backed_samples": 116,
+      "tape_sha256": "c70ac1bfad74545f4d333cf1790ece356c438af701564b52e13a6f2dc5a6b4e1",
+      "source_episode": 700514
+    },
+    {
+      "case": 44,
+      "split": "fit",
+      "n": 150,
+      "tape_rows": 400,
+      "tape_backed_samples": 100,
+      "tape_sha256": "1d993f8f956ad02a33a8e11a49923850ef744ad7a1f89e1ee02bdd12a694c7bc",
+      "source_episode": 700538
+    },
+    {
+      "case": 45,
+      "split": "fit",
+      "n": 221,
+      "tape_rows": 486,
+      "tape_backed_samples": 121,
+      "tape_sha256": "866b7dd39201c9c8d03a18752b14970282efd337bd1b58b0ac32118f1aa9c3fb",
+      "source_episode": 700554
+    },
+    {
+      "case": 46,
+      "split": "fit",
+      "n": 208,
+      "tape_rows": 436,
+      "tape_backed_samples": 109,
+      "tape_sha256": "307e62e7c60e7af41e0acb4d7fac4d5e3adc5fc50545dc989641e5ef3dc57113",
+      "source_episode": 700580
+    },
+    {
+      "case": 47,
+      "split": "fit",
+      "n": 265,
+      "tape_rows": 464,
+      "tape_backed_samples": 116,
+      "tape_sha256": "22087605a260e3dd598c4769fd4be239b5df7a62c119964836077d8e901ae34d",
+      "source_episode": 30223
+    },
+    {
+      "case": 48,
+      "split": "test",
+      "n": 228,
+      "tape_rows": 516,
+      "tape_backed_samples": 129,
+      "tape_sha256": "b8d535fe8eb392a8f47b85af44dd040c5482e775fe7298b68aa898ac0c43340c",
+      "source_episode": 30225
+    },
+    {
+      "case": 49,
+      "split": "fit",
+      "n": 236,
+      "tape_rows": 546,
+      "tape_backed_samples": 137,
+      "tape_sha256": "ae13071ba8ba4e870a17c2fd885fb708947b3a91ffa84044842a3f7d2aa2211b",
+      "source_episode": 700680
+    }
+  ],
+  "horizons_s": [
+    0.32,
+    0.64
+  ],
+  "update_s": 0.08,
+  "fit_episodes": 45,
+  "validation_episodes": 1,
+  "test_episodes": 4,
+  "phases": [
+    "retreat",
+    "turn",
+    "table_align",
+    "table_arrived"
+  ],
+  "labels": "original recorded planner commands; bounded lookahead to recorded commanded terminal goal when no tape",
+  "inputs": "rolling head RGB, proprioception, local odometry; no live reference route",
+  "augmentation": "existing observations with small proprio/time perturbations"
+}

@@ -1,0 +1,125 @@
+{
+  "original": {
+    "fit": {
+      "rows": 15206,
+      "mask_nonempty_fraction": 0.7481914758682251,
+      "phases": [
+        9522,
+        1798,
+        985,
+        1327,
+        957,
+        580,
+        37
+      ]
+    },
+    "validation": {
+      "rows": 367,
+      "mask_nonempty_fraction": 0.8228882551193237,
+      "phases": [
+        148,
+        32,
+        42,
+        66,
+        49,
+        29,
+        1
+      ]
+    },
+    "test": {
+      "rows": 1477,
+      "mask_nonempty_fraction": 0.8429248332977295,
+      "phases": [
+        622,
+        106,
+        183,
+        252,
+        197,
+        110,
+        7
+      ]
+    }
+  },
+  "center": {
+    "fit": {
+      "rows": 2319,
+      "mask_nonempty_fraction": 0.836998701095581,
+      "phases": [
+        1300,
+        589,
+        430,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "validation": {
+      "rows": 457,
+      "mask_nonempty_fraction": 0.8249452710151672,
+      "phases": [
+        245,
+        126,
+        86,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "test": {
+      "rows": 728,
+      "mask_nonempty_fraction": 0.8365384340286255,
+      "phases": [
+        366,
+        241,
+        121,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "right": {
+    "fit": {
+      "rows": 2034,
+      "mask_nonempty_fraction": 0.8569321632385254,
+      "phases": [
+        1184,
+        412,
+        438,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "validation": {
+      "rows": 432,
+      "mask_nonempty_fraction": 0.8657407164573669,
+      "phases": [
+        234,
+        110,
+        88,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "test": {
+      "rows": 778,
+      "mask_nonempty_fraction": 0.8804627060890198,
+      "phases": [
+        357,
+        288,
+        133,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}
