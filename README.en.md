@@ -16,7 +16,42 @@ I integrated visual approach and two-arm box handling in MuJoCo. FetchMan predic
 
 The biggest loss came after lifting. Case 4 timed out, case 6 left the allowed corridor and cases 9 and 10 lost bilateral contact while walking. In cases 2, 3 and 5 the box remained stable on the table for at least 0.5 s after release. [Initial conditions](results/scenario_manifest.json) · [Failure log](results/cases.csv)
 
-[![K1 locomotion and arm handoff](docs/architecture/system.svg)](docs/architecture/system.svg)
+## System architecture
+
+The approach snapshot preserves MuJoCo state. The arm interface maps 23 joints by name. Stage counts are cumulative across ten recorded trials.
+
+[![K1 locomotion, handoff and box placement](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>View the Mermaid diagram</summary>
+
+```mermaid
+flowchart TB
+    A(["Head RGB · Previous + current frame"])
+    B(["Robot state · 23 joints · 3 angular rates · 2 contacts"])
+    C["FrozenDINO + mask · Features and box region"]
+    D["Proprioception · 28 values"]
+    E["FetchMan · Body-frame waypoints · alignment · phase"]
+    F{"SONIC · approach · 10 / 10 · Body speed · foot contact"}
+    G[("MuJoCo handoff · qpos · qvel · integration")]
+    H["xr1_joints() · 23 joints by name"]
+    I["XR-1 · grasp · Bilateral contact and lift"]
+    J["Loaded carry · FetchMan + SONIC · Check grip and forward progress"]
+    K(["XR-1 · table placement · 3 / 10 · stable for ≥ 0.5 s after release"])
+    A -->|"RGB × 2"| C
+    B -->|"state"| D
+    C -->|"features · masks"| E
+    D -->|"state vector"| E
+    E -->|"local targets"| F
+    F -->|"snapshot"| G
+    F -->|"joint angles"| H
+    G -->|"restore"| I
+    H -->|"arm state"| I
+    I -->|"9 / 10 · lifted"| J
+    J -->|"5 / 10 · carried"| K
+```
+
+</details>
 
 ## Run the public checks
 

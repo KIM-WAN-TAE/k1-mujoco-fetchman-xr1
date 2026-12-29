@@ -1,100 +1,104 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="716" viewBox="0 0 1200 716" role="img" aria-labelledby="title desc">
-<title id="title">From shelf approach to stable placement</title><desc id="desc">Evaluate approach, lift, transport and placement separately.</desc>
-<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.1" fill="#cfdae9"/></pattern><pattern id="tech" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#31516d" stroke-width="1"/></pattern></defs>
-<rect x="0" y="0" width="1200" height="716" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5" />
-<rect x="0" y="0" width="1200" height="716" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.5" />
-<rect x="0" y="0" width="1200" height="116" rx="0" fill="#10223c" stroke="none" stroke-width="1.5" />
-<rect x="0" y="0" width="9" height="116" rx="0" fill="#43dfbd" stroke="none" stroke-width="1.5" />
-<text x="40" y="37" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="17" fill="#76e5cf" font-weight="700" letter-spacing="1.6" text-anchor="start" data-limit="838">K1   /   MUJOCO   /   COMPONENT VIEW</text>
-<text x="38" y="85" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="37" fill="#ffffff" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="841">From shelf approach to stable placement</text>
-<g transform="translate(895 0)">
-<rect x="0" y="0" width="305" height="116" rx="0" fill="url(#tech)" stroke="none" stroke-width="1.5" />
-<path d="M45 99H264M59 93H121L114 78H66ZM76 74L103 27L128 37L104 76ZM132 18L202 42L198 60L122 39ZM205 58L216 70M189 77L215 62L237 77M189 77V89M237 77V89" fill="none" stroke="#74a6cd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<circle cx="90" cy="73" r="13" fill="#10223c" stroke="#76e5cf" stroke-width="2.5"/>
-<circle cx="90" cy="73" r="4" fill="#76e5cf" stroke="none" stroke-width="2"/>
-<circle cx="117" cy="28" r="13" fill="#10223c" stroke="#76e5cf" stroke-width="2.5"/>
-<circle cx="117" cy="28" r="4" fill="#76e5cf" stroke="none" stroke-width="2"/>
-<circle cx="201" cy="50" r="13" fill="#10223c" stroke="#76e5cf" stroke-width="2.5"/>
-<circle cx="201" cy="50" r="4" fill="#76e5cf" stroke="none" stroke-width="2"/>
-<path d="M197 81L212 74L228 81V95L212 102L197 95ZM197 81L212 88L228 81M212 88V102" fill="none" stroke="#76e5cf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1100" viewBox="0 0 960 1100" role="img" aria-labelledby="title desc">
+<title id="title">K1 locomotion, handoff and box placement</title><desc id="desc">The approach snapshot preserves MuJoCo state. The arm interface maps 23 joints by name. Stage counts are cumulative across ten recorded trials.</desc>
+<rect width="100%" height="100%" rx="12" fill="#ffffff"/>
+<g font-family="Arial, Liberation Sans, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" text-anchor="middle">
+<path d="M265 96 L265 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M265 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="265" cy="96" r="3.7" fill="#365573"/>
+<path d="M695 96 L695 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="695" cy="96" r="3.7" fill="#365573"/>
+<path d="M265 236 L265 272 Q265 284 277 284 L420 284 Q432 284 432 296 L432 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M432 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="265" cy="236" r="3.7" fill="#365573"/>
+<path d="M695 236 L695 272 Q695 284 683 284 L540 284 Q528 284 528 296 L528 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M528 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="695" cy="236" r="3.7" fill="#365573"/>
+<path d="M480 376 L480 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="480" cy="376" r="3.7" fill="#365573"/>
+<path d="M432 516 L432 524 Q432 536 420 536 L277 536 Q265 536 265 548 L265 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M265 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="432" cy="516" r="3.7" fill="#365573"/>
+<path d="M528 516 L528 524 Q528 536 540 536 L683 536 Q695 536 695 548 L695 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="528" cy="516" r="3.7" fill="#365573"/>
+<path d="M265 656 L265 692 Q265 704 277 704 L420 704 Q432 704 432 716 L432 717" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M432 723 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="265" cy="656" r="3.7" fill="#365573"/>
+<path d="M695 656 L695 692 Q695 704 683 704 L540 704 Q528 704 528 716 L528 717" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M528 723 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="695" cy="656" r="3.7" fill="#365573"/>
+<path d="M480 796 L480 857" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 863 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="480" cy="796" r="3.7" fill="#365573"/>
+<path d="M480 936 L480 997" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 1003 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="480" cy="936" r="3.7" fill="#365573"/>
+<text x="312" y="135" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">RGB × 2</text>
+<text x="728" y="135" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">state</text>
+<text x="265" y="262" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">features · masks</text>
+<text x="695" y="262" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">state vector</text>
+<text x="544" y="415" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">local targets</text>
+<text x="265" y="563" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">snapshot</text>
+<text x="695" y="563" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">joint angles</text>
+<text x="265" y="682" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">restore</text>
+<text x="695" y="682" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">arm state</text>
+<text x="543" y="835" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">9 / 10 · lifted</text>
+<text x="551" y="975" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">5 / 10 · carried</text>
+<g id="node-A" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="89" y="24" width="352" height="72" rx="36"/>
 </g>
-<rect x="25" y="140" width="1150" height="207" rx="16" fill="#eaf2ff" stroke="#b2cef3" stroke-width="1.5" />
-<rect x="46" y="155" width="35" height="25" rx="6" fill="#1b5db3" stroke="none" stroke-width="1.5" />
-<text x="63.5" y="173" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="16" fill="white" font-weight="700" letter-spacing="0" text-anchor="middle">01</text>
-<text x="93" y="174" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#1b5db3" font-weight="700" letter-spacing="1.1" text-anchor="start" data-limit="830">TARGET ESTIMATION</text>
-<rect x="49" y="201" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="49" y="198" width="302" height="126" rx="12" fill="white" stroke="#b2cef3" stroke-width="1.8" />
-<g transform="translate(70 213) scale(0.9167)">
-<path d="M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0" fill="none" stroke="#1b5db3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="265" y="58" font-size="21" font-weight="700" fill="#132f4b">Head RGB</text>
+<text x="265" y="82" font-size="17.5" font-weight="400" fill="#284762">Previous + current frame</text>
+<g id="node-B" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="519" y="24" width="352" height="72" rx="36"/>
 </g>
-<text x="102" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1b5db3" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">HEAD CAMERA</text>
-<text x="70" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Two RGB frames</text>
-<text x="70" y="299" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">DINO features and masks</text>
-<rect x="449" y="201" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="449" y="198" width="302" height="126" rx="12" fill="white" stroke="#b2cef3" stroke-width="1.8" />
-<g transform="translate(470 213) scale(0.9167)">
-<path d="M2 5h5v5H2ZM2 15h5v5H2ZM17 9h5v6h-5ZM7 7l10 4M7 17l10-4M12 5v14" fill="none" stroke="#1b5db3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="695" y="58" font-size="21" font-weight="700" fill="#132f4b">Robot state</text>
+<text x="695" y="82" font-size="17.5" font-weight="400" fill="#284762">23 joints · 3 angular rates · 2 contacts</text>
+<g id="node-C" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="81" y="164" width="368" height="72" rx="9"/>
 </g>
-<text x="502" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1b5db3" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">FETCHMAN</text>
-<text x="470" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Local waypoints</text>
-<text x="470" y="299" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Alignment target and phase</text>
-<rect x="849" y="201" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="849" y="198" width="302" height="126" rx="12" fill="white" stroke="#b2cef3" stroke-width="1.8" />
-<g transform="translate(870 213) scale(0.9167)">
-<path d="M1 12h5l3-9 5 18 3-9h6" fill="none" stroke="#1b5db3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="265" y="198" font-size="21" font-weight="700" fill="#132f4b">FrozenDINO + mask</text>
+<text x="265" y="222" font-size="17.5" font-weight="400" fill="#284762">Features and box region</text>
+<g id="node-D" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="511" y="164" width="368" height="72" rx="9"/>
 </g>
-<text x="902" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1b5db3" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">PROPRIOCEPTION</text>
-<text x="870" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Body state</text>
-<text x="870" y="299" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Joints, velocity and feet</text>
-<rect x="25" y="426" width="1150" height="207" rx="16" fill="#e2f6f2" stroke="#9ad8cb" stroke-width="1.5" />
-<rect x="46" y="441" width="35" height="25" rx="6" fill="#007361" stroke="none" stroke-width="1.5" />
-<text x="63.5" y="459" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="16" fill="white" font-weight="700" letter-spacing="0" text-anchor="middle">02</text>
-<text x="93" y="460" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#007361" font-weight="700" letter-spacing="1.1" text-anchor="start" data-limit="830">WHOLE-BODY EXECUTION</text>
-<rect x="49" y="487" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="49" y="484" width="302" height="126" rx="12" fill="white" stroke="#9ad8cb" stroke-width="1.8" />
-<g transform="translate(70 499) scale(0.9167)">
-<path d="M3 21h11M6 20l1-4 5-6-4-3M12 20l-1-4 5-7-6-5M5 3h5v5H5ZM5 6H3v5l2 2m-2-2-2 2M10 17a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0" fill="none" stroke="#007361" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="695" y="198" font-size="21" font-weight="700" fill="#132f4b">Proprioception</text>
+<text x="695" y="222" font-size="17.5" font-weight="400" fill="#284762">28 values</text>
+<g id="node-E" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="252" y="304" width="456" height="72" rx="9"/>
 </g>
-<text x="102" y="517" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#007361" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">XR-1</text>
-<text x="70" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Two-arm control</text>
-<text x="70" y="585" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Grasp and placement</text>
-<rect x="449" y="487" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="449" y="484" width="302" height="126" rx="12" fill="white" stroke="#9ad8cb" stroke-width="1.8" />
-<g transform="translate(470 499) scale(0.9167)">
-<path d="M12 2l9 4v6q-1 7-9 10-8-3-9-10V6ZM7 12l3 3 7-7" fill="none" stroke="#007361" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="480" y="338" font-size="21" font-weight="700" fill="#132f4b">FetchMan</text>
+<text x="480" y="362" font-size="17.5" font-weight="400" fill="#284762">Body-frame waypoints · alignment · phase</text>
+<g id="node-F" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<path d="M275 444 h410 l23 36 -23 36 h-410 l-23 -36 Z"/>
 </g>
-<text x="502" y="517" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#007361" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">HANDOFF</text>
-<text x="470" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Verify stable stance</text>
-<text x="470" y="585" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Speed and foot contact</text>
-<rect x="849" y="487" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="849" y="484" width="302" height="126" rx="12" fill="white" stroke="#9ad8cb" stroke-width="1.8" />
-<g transform="translate(870 499) scale(0.9167)">
-<path d="M4 16a3 3 0 1 0 0 6 3 3 0 1 0 0-6M7 19h9q5 0 5-4t-5-4H9q-5 0-5-4t5-4h9m-3-2 4 2-4 3" fill="none" stroke="#007361" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="480" y="478" font-size="21" font-weight="700" fill="#132f4b">SONIC · approach · 10 / 10</text>
+<text x="480" y="502" font-size="17.5" font-weight="400" fill="#284762">Body speed · foot contact</text>
+<g id="node-G" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<path d="M81 593 c0 -12 368 -12 368 0 v54 c0 12 -368 12 -368 0 Z"/><path d="M81 593 c0 10 368 10 368 0" fill="none" stroke-width="1.2"/>
 </g>
-<text x="902" y="517" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#007361" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">SONIC</text>
-<text x="870" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Locomotion</text>
-<text x="870" y="585" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Approach the shelf</text>
-<path d="M351 261L447 261" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(447 261) rotate(0.0)" fill="#405573"/>
-<text x="400.0" y="247" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">features</text>
-<path d="M849 261L753 261" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(753 261) rotate(180.0)" fill="#405573"/>
-<text x="800.0" y="247" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">state</text>
-<path d="M695 326V378.0Q695 391.0 708 391.0H987Q1000 391.0 1000 404.0" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M1000 404.0L1000 481" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(1000 481) rotate(90.0)" fill="#405573"/>
-<text x="847.5" y="382.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="243">local waypoints</text>
-<path d="M849 547L753 547" fill="none" stroke="#b14c18" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(753 547) rotate(180.0)" fill="#b14c18"/>
-<text x="800.0" y="533" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#b14c18" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">stance</text>
-<path d="M449 547L353 547" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(353 547) rotate(180.0)" fill="#405573"/>
-<text x="400.0" y="533" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">ready</text>
-<path d="M37 681L82 681" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(82 681) rotate(0.0)" fill="#405573"/>
-<text x="94" y="687" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#405573" font-weight="600" letter-spacing="0" text-anchor="start">Data / request</text>
-<path d="M248 681L293 681" fill="none" stroke="#b14c18" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(293 681) rotate(0.0)" fill="#b14c18"/>
-<text x="305" y="687" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#b14c18" font-weight="600" letter-spacing="0" text-anchor="start">Return path</text>
-<text x="1164" y="687" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="18" fill="#142c48" font-weight="600" letter-spacing="0" text-anchor="end" data-limit="710">Evaluate approach, lift, transport and placement separately.</text>
-</svg>
+<text x="265" y="622" font-size="21" font-weight="700" fill="#132f4b">MuJoCo handoff</text>
+<text x="265" y="643" font-size="17.5" font-weight="400" fill="#284762">qpos · qvel · integration</text>
+<g id="node-H" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="511" y="584" width="368" height="72" rx="9"/>
+</g>
+<text x="695" y="618" font-size="21" font-weight="700" fill="#132f4b">xr1_joints()</text>
+<text x="695" y="642" font-size="17.5" font-weight="400" fill="#284762">23 joints by name</text>
+<g id="node-I" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="252" y="724" width="456" height="72" rx="9"/>
+</g>
+<text x="480" y="758" font-size="21" font-weight="700" fill="#132f4b">XR-1 · grasp</text>
+<text x="480" y="782" font-size="17.5" font-weight="400" fill="#284762">Bilateral contact and lift</text>
+<g id="node-J" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="252" y="864" width="456" height="72" rx="9"/>
+</g>
+<text x="480" y="898" font-size="21" font-weight="700" fill="#132f4b">Loaded carry · FetchMan + SONIC</text>
+<text x="480" y="922" font-size="17.5" font-weight="400" fill="#284762">Check grip and forward progress</text>
+<g id="node-K" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="260" y="1004" width="440" height="72" rx="36"/>
+</g>
+<text x="480" y="1038" font-size="21" font-weight="700" fill="#132f4b">XR-1 · table placement</text>
+<text x="480" y="1062" font-size="17.5" font-weight="400" fill="#284762">3 / 10 · stable for ≥ 0.5 s after release</text>
+</g></svg>

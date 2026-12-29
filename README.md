@@ -16,7 +16,42 @@
 
 가장 큰 손실은 파지에서 운반으로 넘어갈 때 발생했습니다. 6번은 허용된 운반 경로를 벗어났고, 9·10번은 보행 중 양손 접촉을 잃었습니다. 2·3·5번은 양손을 놓은 뒤 상자가 테이블에서 0.5초 이상 안정적으로 유지됐습니다. [시나리오 설정](results/scenario_manifest.json) · [사례별 실패 원인](results/cases.csv)
 
-[![K1 locomotion and arm handoff](docs/architecture/system.svg)](docs/architecture/system.svg)
+## System architecture
+
+The approach snapshot preserves MuJoCo state. The arm interface maps 23 joints by name. Stage counts are cumulative across ten recorded trials.
+
+[![K1 locomotion, handoff and box placement](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>View the Mermaid diagram</summary>
+
+```mermaid
+flowchart TB
+    A(["Head RGB · Previous + current frame"])
+    B(["Robot state · 23 joints · 3 angular rates · 2 contacts"])
+    C["FrozenDINO + mask · Features and box region"]
+    D["Proprioception · 28 values"]
+    E["FetchMan · Body-frame waypoints · alignment · phase"]
+    F{"SONIC · approach · 10 / 10 · Body speed · foot contact"}
+    G[("MuJoCo handoff · qpos · qvel · integration")]
+    H["xr1_joints() · 23 joints by name"]
+    I["XR-1 · grasp · Bilateral contact and lift"]
+    J["Loaded carry · FetchMan + SONIC · Check grip and forward progress"]
+    K(["XR-1 · table placement · 3 / 10 · stable for ≥ 0.5 s after release"])
+    A -->|"RGB × 2"| C
+    B -->|"state"| D
+    C -->|"features · masks"| E
+    D -->|"state vector"| E
+    E -->|"local targets"| F
+    F -->|"snapshot"| G
+    F -->|"joint angles"| H
+    G -->|"restore"| I
+    H -->|"arm state"| I
+    I -->|"9 / 10 · lifted"| J
+    J -->|"5 / 10 · carried"| K
+```
+
+</details>
 
 [보행 목표 예측](fetchman/) · [관절 변환](robot_state.py) · [양팔 동작 예측](xr1/) · [시뮬레이션 구성](simulation/README.md)
 
