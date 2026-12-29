@@ -18,7 +18,7 @@
 
 ## System architecture
 
-The approach snapshot preserves MuJoCo state. The arm interface maps 23 joints by name. Stage counts are cumulative across ten recorded trials.
+**Where does walking end and two-arm control begin?** FetchMan predicts where to walk. Once the robot slows down and its feet are in contact, the handoff saves the simulation state and maps 23 joints into XR-1 order. Of the ten recorded trials, nine reached lift, five completed carry and three ended in a stable placement.
 
 [![K1 locomotion, handoff and box placement](docs/architecture/system.svg)](docs/architecture/system.svg)
 
@@ -27,17 +27,25 @@ The approach snapshot preserves MuJoCo state. The arm interface maps 23 joints b
 
 ```mermaid
 flowchart TB
-    A(["Head RGB · Previous + current frame"])
-    B(["Robot state · 23 joints · 3 angular rates · 2 contacts"])
-    C["FrozenDINO + mask · Features and box region"]
-    D["Proprioception · 28 values"]
-    E["FetchMan · Body-frame waypoints · alignment · phase"]
-    F{"SONIC · approach · 10 / 10 · Body speed · foot contact"}
-    G[("MuJoCo handoff · qpos · qvel · integration")]
-    H["xr1_joints() · 23 joints by name"]
-    I["XR-1 · grasp · Bilateral contact and lift"]
-    J["Loaded carry · FetchMan + SONIC · Check grip and forward progress"]
-    K(["XR-1 · table placement · 3 / 10 · stable for ≥ 0.5 s after release"])
+    A(["Head camera · Previous and current RGB frames"])
+    B(["Robot state · 23 joint angles, 3 angular rates, 2 contacts"])
+    C["FrozenDINO + mask · Locate the box in both frames"]
+    D["Body state · 28 measurements"]
+    E["FetchMan · Predict waypoints, alignment and task phase"]
+    F{"SONIC approach · 10 of 10 · Check body speed and foot contact"}
+    G[("MuJoCo snapshot · Save positions, velocities and solver state")]
+    H["xr1_joints() · Match 23 joints by name"]
+    I["XR-1 grasp · Check both hands remain in contact during lift"]
+    J["Carry with FetchMan and SONIC · Monitor the grip as the robot walks"]
+    K(["XR-1 placement · 3 of 10 · Box stays stable for 0.5 s after release"])
+    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    class A,B,G source
+    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    class C,D,E,H,I,J operation
+    classDef decision fill:#fff5dc,stroke:#b7761a,color:#7a4505,stroke-width:2px
+    class F decision
+    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    class K result
     A -->|"RGB × 2"| C
     B -->|"state"| D
     C -->|"features · masks"| E
@@ -47,8 +55,8 @@ flowchart TB
     F -->|"joint angles"| H
     G -->|"restore"| I
     H -->|"arm state"| I
-    I -->|"9 / 10 · lifted"| J
-    J -->|"5 / 10 · carried"| K
+    I -->|"9 of 10 lifted the box"| J
+    J -->|"5 of 10 completed the carry"| K
 ```
 
 </details>
