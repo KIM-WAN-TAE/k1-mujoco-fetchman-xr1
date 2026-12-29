@@ -2,19 +2,15 @@
 
 # K1 · FetchMan 보행과 XR-1 양팔 제어
 
-선반까지 걸어간 K1이 상자를 양손으로 들어 테이블까지 운반하는 MuJoCo 실험입니다. 저는 FetchMan의 이동 목표와 XR-1의 팔 제어를 연결하고, 보행에서 파지로 넘어갈 때 몸체 속도와 발 접촉을 확인했습니다. 두 모델의 관절 순서가 달라 이름 기준으로 23개 관절을 다시 매핑했습니다.
+## 코드 개요
 
-[![Case 02 · MuJoCo에서 선반 접근부터 양손 배치까지 2배속 재생](videos/k1-case02.gif)](videos/k1-case02.mp4)
+선반까지 걸어간 K1이 상자를 양손으로 들어 테이블까지 운반하는 MuJoCo 실험입니다. 저는 FetchMan의 이동 목표와 XR-1의 팔 제어를 연결하고, 보행에서 파지로 넘어갈 때 몸체 속도와 발 접촉을 확인했습니다. 
 
-**Case 02** · [원속도 영상](videos/k1-case02.mp4) · 36.9초 파지 시작 → 43.3초 운반 → 58.0초 내려놓기 → 약 64초 배치 완료
+**주요 기여** · 보행 정책과 팔 정책의 관절 순서가 달라 이름으로 23개 각도를 변환했습니다. 누락·중복 관절과 잘못된 발 접촉 값을 검사합니다.
 
-## 어느 단계에서 실패했나
+[`robot_state.py`](robot_state.py) · [`capture_handoff.py`](simulation/navigation/capture_handoff.py) · [`grasp_live.py`](simulation/manipulation/grasp_live.py) · [`check_results.py`](check_results.py)
 
-| 고정된 상자 10개 시나리오 | 접근 | 양손 파지 | 운반 | 안정적 배치 |
-|---|---:|---:|---:|---:|
-| 누적 통과 | 10 | 9 | 5 | 3 |
-
-가장 큰 손실은 파지에서 운반으로 넘어갈 때 발생했습니다. 6번은 허용된 운반 경로를 벗어났고, 9·10번은 보행 중 양손 접촉을 잃었습니다. 2·3·5번은 양손을 놓은 뒤 상자가 테이블에서 0.5초 이상 안정적으로 유지됐습니다. [시나리오 설정](results/scenario_manifest.json) · [사례별 실패 원인](results/cases.csv)
+[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
 ## System architecture
 
@@ -61,20 +57,52 @@ flowchart TB
 
 </details>
 
+## 빠른 실행
+
+<details>
+<summary>이 브랜치 내려받기</summary>
+
+```bash
+git clone --branch main --single-branch https://github.com/KIM-WAN-TAE/k1-mujoco-fetchman-xr1.git
+cd k1-mujoco-fetchman-xr1
+```
+
+</details>
+
+**Python 3.12** · 저장소 루트에서 실행합니다.
+
+```bash
+python3 robot_state.py state.json --output outputs/joints.json
+python3 -m unittest -v test_offline
+```
+
+변환한 23개 관절이 `outputs/joints.json`에 기록되고 세 테스트가 통과합니다. 모델 가중치는 필요 없습니다.
+
+### 실제 구동 조건과 순서
+
+Python 3.12 가상환경에서 `python -m pip install -r requirements.txt`를 실행한 뒤 접근 권한이 있는 계정에서 `bash get_weights.sh fetchman`으로 모델을 준비합니다. `python demo.py`로 저장된 관측의 이동 목표를 계산합니다. 전체 운반에는 별도의 보행·팔 제어 환경이 필요합니다.
+
+## 실험 기록
+
+[![Case 02 · MuJoCo에서 선반 접근부터 양손 배치까지 2배속 재생](videos/k1-case02.gif)](videos/k1-case02.mp4)
+
+**Case 02** · [원속도 영상](videos/k1-case02.mp4) · 36.9초 파지 시작 → 43.3초 운반 → 58.0초 내려놓기 → 약 64초 배치 완료
+
+## 어느 단계에서 실패했나
+
+| 고정된 상자 10개 시나리오 | 접근 | 양손 파지 | 운반 | 안정적 배치 |
+|---|---:|---:|---:|---:|
+| 누적 통과 | 10 | 9 | 5 | 3 |
+
+가장 큰 손실은 파지에서 운반으로 넘어갈 때 발생했습니다. 6번은 허용된 운반 경로를 벗어났고, 9·10번은 보행 중 양손 접촉을 잃었습니다. 2·3·5번은 양손을 놓은 뒤 상자가 테이블에서 0.5초 이상 안정적으로 유지됐습니다. [시나리오 설정](results/scenario_manifest.json) · [사례별 실패 원인](results/cases.csv)
+
+## 실행 범위
+
 [보행 목표 예측](fetchman/) · [관절 변환](robot_state.py) · [양팔 동작 예측](xr1/) · [시뮬레이션 구성](simulation/README.md)
 
 공개 저장소에서 Python 표준 라이브러리만으로 상태 변환과 기록 검증을 실행할 수 있습니다. 전체 시뮬레이션에는 별도 장면과 SONIC 런타임이 필요합니다.
 
 ## 공개 샘플로 관절 순서와 평가 결과 확인
-
-Linux와 Python 3.12 기준입니다. 저장소 루트에서 실행합니다.
-
-```bash
-git clone https://github.com/KIM-WAN-TAE/k1-mujoco-fetchman-xr1.git
-cd k1-mujoco-fetchman-xr1
-python3.12 robot_state.py state.json --output outputs/joints.json
-python3.12 -m unittest -v test_offline
-```
 
 여기까지는 Python 표준 라이브러리만 사용합니다. 화면에 관절 수 23개, 몸체 각속도, 발 접촉 상태가 나오고 XR-1용 관절값이 `outputs/joints.json`에 저장됩니다. 아래에서 [각 숫자의 의미](#statejson에-넣는-28개-값)를 확인할 수 있습니다.
 

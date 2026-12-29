@@ -2,19 +2,15 @@
 
 # K1 · FetchMan locomotion and XR-1 arm control
 
-I integrated visual approach and two-arm box handling in MuJoCo. FetchMan predicts local waypoints, SONIC drives the gait and XR-1 controls the arms. I checked body speed and foot contact before handing control to the arms and mapped 23 joints by name across the two model interfaces.
+## Code overview
 
-[![Case 02 in MuJoCo at double speed](videos/k1-case02.gif)](videos/k1-case02.mp4)
+I integrated visual approach and two-arm box handling in MuJoCo. FetchMan predicts local waypoints, SONIC drives the gait and XR-1 controls the arms. I checked body speed and foot contact before handing control to the arms.
 
-**Case 02** · [Watch at original speed](videos/k1-case02.mp4) · Grasp at 36.9 s → carry at 43.3 s → lower at 58.0 s → release by 64 s
+**Contribution** · I mapped 23 joint angles by name between locomotion and manipulation. The conversion checks joint identity, duplicate names and foot contact flags.
 
-## Where did the sequence break down?
+[`robot_state.py`](robot_state.py) · [`capture_handoff.py`](simulation/navigation/capture_handoff.py) · [`grasp_live.py`](simulation/manipulation/grasp_live.py) · [`check_results.py`](check_results.py)
 
-| Stationary box | Approach | Two-hand grasp | Carry | Stable placement |
-|---|---:|---:|---:|---:|
-| Cumulative passes across 10 trials | 10 | 9 | 5 | 3 |
-
-The biggest loss came after lifting. Case 4 timed out, case 6 left the allowed corridor and cases 9 and 10 lost bilateral contact while walking. In cases 2, 3 and 5 the box remained stable on the table for at least 0.5 s after release. [Initial conditions](results/scenario_manifest.json) · [Failure log](results/cases.csv)
+[Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
@@ -61,14 +57,46 @@ flowchart TB
 
 </details>
 
-## Run the public checks
+## Quick start
 
-From the repository root, use Python 3.12 with the standard library.
+<details>
+<summary>Get this branch</summary>
+
+```bash
+git clone --branch main --single-branch https://github.com/KIM-WAN-TAE/k1-mujoco-fetchman-xr1.git
+cd k1-mujoco-fetchman-xr1
+```
+
+</details>
+
+**Python 3.12** · From the repository root
 
 ```bash
 python3 robot_state.py state.json --output outputs/joints.json
 python3 -m unittest -v test_offline
 ```
+
+The conversion writes 23 joints to `outputs/joints.json` and three tests pass without model weights.
+
+### Run the full workflow
+
+Create a Python 3.12 environment and run `python -m pip install -r requirements.txt`. With authorized access, run `bash get_weights.sh fetchman`. Use `python demo.py` to predict waypoints for a saved observation. Full transport requires separate gait and arm controllers.
+
+## Demonstration
+
+[![Case 02 in MuJoCo at double speed](videos/k1-case02.gif)](videos/k1-case02.mp4)
+
+**Case 02** · [Watch at original speed](videos/k1-case02.mp4) · Grasp at 36.9 s → carry at 43.3 s → lower at 58.0 s → release by 64 s
+
+## Where did the sequence break down?
+
+| Stationary box | Approach | Two-hand grasp | Carry | Stable placement |
+|---|---:|---:|---:|---:|
+| Cumulative passes across 10 trials | 10 | 9 | 5 | 3 |
+
+The biggest loss came after lifting. Case 4 timed out, case 6 left the allowed corridor and cases 9 and 10 lost bilateral contact while walking. In cases 2, 3 and 5 the box remained stable on the table for at least 0.5 s after release. [Initial conditions](results/scenario_manifest.json) · [Failure log](results/cases.csv)
+
+## What the public checks verify
 
 The first command reads 23 joint angles, three angular velocities and two binary foot contacts. The [tests](test_offline.py) check joint identity, reject malformed states and reconcile the scenario manifest, per-case CSV and summary. These checks audit the recorded trials without replaying the simulator.
 
