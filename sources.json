@@ -1,0 +1,10 @@
+[
+  {
+    "repo": "https://github.com/KIM-WAN-TAE/cyclo_intelligence",
+    "branch": "feature/k1-fetchman-xr1",
+    "commit": "c47bc65c6894514ed0df681f2164bf4785822d31",
+    "paths": {
+      "examples/k1_fetchman_xr1": "."
+    }
+  }
+]
