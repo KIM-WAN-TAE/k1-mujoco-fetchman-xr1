@@ -1,0 +1,46 @@
+[한국어](README.md) · **English**　·　[Source history](SOURCES.md) · [Checks](.github/workflows/offline.yml)
+
+# K1 · FetchMan locomotion and XR-1 arm control
+
+I integrated visual approach and two-arm box handling in MuJoCo. FetchMan predicts local waypoints, SONIC drives the gait and XR-1 controls the arms. I checked body speed and foot contact before handing control to the arms and mapped 23 joints by name across the two model interfaces.
+
+[![Case 02 in MuJoCo at double speed](videos/k1-case02.gif)](videos/k1-case02.mp4)
+
+**Case 02** · [Watch at original speed](videos/k1-case02.mp4) · Grasp at 36.9 s → carry at 43.3 s → lower at 58.0 s → release by 64 s
+
+## Where did the sequence break down?
+
+| Stationary box | Approach | Two-hand grasp | Carry | Stable placement |
+|---|---:|---:|---:|---:|
+| Cumulative passes across 10 trials | 10 | 9 | 5 | 3 |
+
+The biggest loss came after lifting. Case 4 timed out, case 6 left the allowed corridor and cases 9 and 10 lost bilateral contact while walking. In cases 2, 3 and 5 the box remained stable on the table for at least 0.5 s after release. [Initial conditions](results/scenario_manifest.json) · [Failure log](results/cases.csv)
+
+[![K1 locomotion and arm handoff](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+## Run the public checks
+
+From the repository root, use Python 3.12 with the standard library.
+
+```bash
+python3 robot_state.py state.json --output outputs/joints.json
+python3 -m unittest -v test_offline
+```
+
+The first command reads 23 joint angles, three angular velocities and two binary foot contacts. The [tests](test_offline.py) check joint identity, reject malformed states and reconcile the scenario manifest, per-case CSV and summary. These checks audit the recorded trials without replaying the simulator.
+
+## Follow a trial through the code
+
+| Stage | Interface and decision |
+|---|---|
+| [FetchMan](fetchman/train_merged.py) | Two RGB frames 0.32 s apart, masks and proprioception inform local waypoint and phase predictions. |
+| [Handoff](simulation/navigation/capture_handoff.py) | Save the approach state so the grasp controller can start from the same pose. [Joint conversion](robot_state.py) maps the navigation order to XR-1. |
+| [Grasp](simulation/manipulation/grasp_live.py) | Evaluate XR-1 arm outputs against contact and sustained lift. |
+| [Carry](simulation/control/train_rolling_loaded_fetchman.py) | Predict short paths while carrying the load. Check progress and grip during locomotion. |
+| [Placement](simulation/manipulation/table_xr1.py) | Release the object and check table stability. [Trial runner](simulation/validation/run_campaign_local.py) records each stage. |
+
+## Model and simulation dependencies
+
+The recorded FetchMan checkpoint at step 3,400 had a [2.52 cm mean target error](weights/fetchman/metrics.json). A [retraining run](results/retrain-100/metrics.json) measured 2.54 cm on the same split. Both measure predicted alignment targets. Placement depends on the full control sequence.
+
+Model weights and training examples require separate access. With authorized GitHub CLI credentials, install [the requirements](requirements.txt) in a Python 3.12 virtual environment, run `bash get_weights.sh fetchman`, then `python demo.py`. The cached input should produce a first local waypoint near (0.178, 0.024) m. [XR-1](xr1/README.md) requires its own base model and environment. Full [MuJoCo evaluation](simulation/README.md) also depends on the K1 scene, calibration files and SONIC runtime.

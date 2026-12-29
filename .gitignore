@@ -8,3 +8,8 @@ xr1_data
 __pycache__/
 *.part-*
 external/
+
+*.pt
+*.safetensors
+*.onnx
+.pytest_cache/

@@ -4,7 +4,7 @@ K1 장면에서 파지를 시작하는 한 프레임을 넣고, 향후 30개 시
 
 ## 1. 별도 환경 설정
 
-`examples/k1_fetchman_xr1` 폴더에서 시작합니다. Ubuntu, Python 3.12와 CUDA 환경 기준입니다. FetchMan 환경을 사용 중이면 먼저 `deactivate`를 실행하세요.
+저장소 루트에서 시작합니다. Ubuntu, Python 3.12와 CUDA 환경 기준입니다. FetchMan 환경을 사용 중이면 먼저 `deactivate`를 실행하세요.
 
 ```bash
 python3.12 -m venv .venv-xr1

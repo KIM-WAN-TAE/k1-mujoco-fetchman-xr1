@@ -1,0 +1,14 @@
+name: Offline checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the joint mapping and reported trial outcomes
+        run: |
+          python3 robot_state.py state.json --output outputs/joints.json
+          python3 -m unittest -v test_offline

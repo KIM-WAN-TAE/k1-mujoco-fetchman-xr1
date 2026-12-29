@@ -1,26 +1,43 @@
-# K1 FetchMan + XR-1
+**한국어** · [English](README.en.md)　·　[원본 커밋과 라이선스](SOURCES.md) · [자동 검증](.github/workflows/offline.yml)
 
-K1이 머리 카메라로 상자를 찾아 선반에 접근하고, 양손으로 들어 근처 테이블까지 운반하는 MuJoCo 실험입니다. FetchMan은 이동 목표를 예측하고 SONIC이 걸음을 제어합니다. XR-1은 파지와 배치를 맡습니다.
+# K1 · FetchMan 보행과 XR-1 양팔 제어
 
-[![K1이 선반의 상자를 양손으로 들어 테이블에 내려놓는 Case 02 · 2배속](videos/k1-case02.gif)](videos/k1-case02.mp4)
+선반까지 걸어간 K1이 상자를 양손으로 들어 테이블까지 운반하는 MuJoCo 실험입니다. 저는 FetchMan의 이동 목표와 XR-1의 팔 제어를 연결하고, 보행에서 파지로 넘어갈 때 몸체 속도와 발 접촉을 확인했습니다. 두 모델의 관절 순서가 달라 이름 기준으로 23개 관절을 다시 매핑했습니다.
 
-**Case 02 · MuJoCo · 2배속**  [원속도 영상 보기](videos/k1-case02.mp4)
+[![Case 02 · MuJoCo에서 선반 접근부터 양손 배치까지 2배속 재생](videos/k1-case02.gif)](videos/k1-case02.mp4)
 
-선반 중앙 구간에서 무작위로 정한 상자 위치는 Y = −36.6cm입니다. K1은 36.9초에 양손 파지를 시작하고 43.3초에 운반을 시작했습니다. 58.0초에 내려놓기를 시작해 약 64초에 배치를 마쳤습니다. 시간은 원속도 기준입니다.
+**Case 02** · [원속도 영상](videos/k1-case02.mp4) · 36.9초 파지 시작 → 43.3초 운반 → 58.0초 내려놓기 → 약 64초 배치 완료
 
-## 첫 실행 · 샘플 상태 확인과 CPU 추론
+## 어느 단계에서 실패했나
 
-Linux와 Python 3.12 기준입니다. 이 브랜치의 예제 코드는 `examples/k1_fetchman_xr1`에 있습니다. 이후 명령은 모두 이 폴더에서 실행합니다.
+| 고정된 상자 10개 시나리오 | 접근 | 양손 파지 | 운반 | 안정적 배치 |
+|---|---:|---:|---:|---:|
+| 누적 통과 | 10 | 9 | 5 | 3 |
+
+가장 큰 손실은 파지에서 운반으로 넘어갈 때 발생했습니다. 6번은 허용된 운반 경로를 벗어났고, 9·10번은 보행 중 양손 접촉을 잃었습니다. 2·3·5번은 양손을 놓은 뒤 상자가 테이블에서 0.5초 이상 안정적으로 유지됐습니다. [시나리오 설정](results/scenario_manifest.json) · [사례별 실패 원인](results/cases.csv)
+
+[![K1 locomotion and arm handoff](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+[보행 목표 예측](fetchman/) · [관절 변환](robot_state.py) · [양팔 동작 예측](xr1/) · [시뮬레이션 구성](simulation/README.md)
+
+공개 저장소에서 Python 표준 라이브러리만으로 상태 변환과 기록 검증을 실행할 수 있습니다. 전체 시뮬레이션에는 별도 장면과 SONIC 런타임이 필요합니다.
+
+## 공개 샘플로 관절 순서와 평가 결과 확인
+
+Linux와 Python 3.12 기준입니다. 저장소 루트에서 실행합니다.
 
 ```bash
-git clone --branch feature/k1-fetchman-xr1 --single-branch https://github.com/KIM-WAN-TAE/cyclo_intelligence.git cyclo-k1
-cd cyclo-k1/examples/k1_fetchman_xr1
+git clone https://github.com/KIM-WAN-TAE/k1-mujoco-fetchman-xr1.git
+cd k1-mujoco-fetchman-xr1
 python3.12 robot_state.py state.json --output outputs/joints.json
+python3.12 -m unittest -v test_offline
 ```
 
 여기까지는 Python 표준 라이브러리만 사용합니다. 화면에 관절 수 23개, 몸체 각속도, 발 접촉 상태가 나오고 XR-1용 관절값이 `outputs/joints.json`에 저장됩니다. 아래에서 [각 숫자의 의미](#statejson에-넣는-28개-값)를 확인할 수 있습니다.
 
-모델을 실행하려면 가상 환경을 만드세요.
+## 접근 권한이 있는 경우에만 모델 실행하기
+
+이후 모델 추론과 재학습에는 별도의 가중치와 데이터 접근 권한이 필요합니다.
 
 ```bash
 python3.12 -m venv .venv
@@ -28,7 +45,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-가중치와 학습 데이터는 별도의 [비공개 자료 저장소](https://github.com/KIM-WAN-TAE/k1-fetchman-xr1)에 있습니다. 접근 권한이 있는 계정으로 GitHub CLI에 로그인하세요. `get_weights.sh`는 지정한 모델 파일만 받고 SHA-256을 확인합니다.
+접근 권한이 있는 계정으로 GitHub CLI에 로그인하세요. `get_weights.sh`는 지정한 모델 파일만 받고 SHA-256을 확인합니다.
 
 ```bash
 gh auth login
@@ -157,7 +174,7 @@ Python 3.12.13, PyTorch 2.11.0+cu130, Transformers 4.57.1, RTX 5090에서 FetchM
 
 ## 코드 위치와 재현 범위
 
-- [FetchMan](fetchman/)에는 데이터 준비, 마스크 분할, 경로 예측, 통합 학습 코드가 있습니다. [학습 진입점](train.sh)이 경로를 예제 폴더 기준으로 설정합니다.
+- [FetchMan](fetchman/)에는 데이터 준비, 마스크 분할, 경로 예측, 통합 학습 코드가 있습니다. [학습 진입점](train.sh)이 경로를 저장소 루트 기준으로 설정합니다.
 - [XR-1](xr1/)에는 100개 시연용 학습기와 단일 이미지 추론 예제가 있습니다. [모델 설정](weights/xr1/)에는 A형 80,000스텝의 체크포인트 정보와 정규화 통계가 있습니다. 어댑터는 `bash get_weights.sh xr1`으로 받습니다.
 - [운반 정책](weights/carry/)과 [단계별 제어 코드](simulation/)는 양손 파지 이후의 이동과 배치 과정을 설명합니다. MuJoCo 전체 시뮬레이션에는 별도 K1 장면, SONIC 런타임과 보정 자료가 필요합니다.
 - `gh`에서 404가 뜨면 `gh auth status`로 초대받은 계정인지 확인하세요. `CUDA out of memory`가 뜨면 GPU 여유 메모리를 확인하세요. 배치를 바꾸면 학습 조건과 결과가 달라집니다.
