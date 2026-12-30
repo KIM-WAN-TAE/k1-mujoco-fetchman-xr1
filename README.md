@@ -18,16 +18,25 @@ K1 휴머노이드가 선반까지 걸어간 뒤 상자를 양손으로 들어 �
 
 **주요 기여** · 보행과 양팔 제어를 연동하고 관절 변환을 검증했습니다. 고정 상자 10회 중 9회 들어 올렸고 5회 운반했으며 3회 안정적으로 내려놓았습니다.
 
-[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
+[아키텍처](#시스템-아키텍처) · [빠른 실행](#빠른-실행)
 
-## System architecture
+<a name="system-architecture"></a>
 
-**Where does walking end and two-arm control begin?** FetchMan predicts where to walk. Once the robot slows down and its feet are in contact, the handoff saves the simulation state and maps 23 joints into XR-1 order. Of the ten recorded trials, nine reached lift, five completed carry and three ended in a stable placement.
+## 시스템 아키텍처
 
-[![K1 locomotion, handoff and box placement](docs/architecture/system.svg)](docs/architecture/system.svg)
+**한국어** · [English](README.en.md#system-architecture)
+
+보행 제어기와 양팔 제어기가 같은 자세를 서로 다른 순서로 읽습니다. MuJoCo의 물리 상태를 보존하고 관절값을 이름으로 전달해야 같은 자세에서 집기를 시작할 수 있습니다.
+
+1. **선반까지 이동** · FetchMan이 연속 영상과 로봇 상태에서 이동 목표를 갱신하고 SONIC이 걸음을 제어합니다. 몸체 속도와 발 접촉이 전환 조건을 만족할 때까지 접근을 계속합니다.
+2. **물리 상태 보존** · 위치·속도·시뮬레이션 시각과 물리 계산 설정을 함께 저장합니다. 이를 복원하면 매번 처음부터 걸어오지 않아도 같은 조건에서 집기를 다시 시험할 수 있습니다.
+3. **관절 순서 변환** · 28개 입력 중 앞의 23개가 관절각입니다. `xr1_joints()`가 보행 모델의 관절 이름과 값을 짝짓고 XR-1의 순서로 다시 정렬합니다. 이름이 빠지거나 중복되면 중단합니다.
+4. **양팔 제어와 평가** · XR-1이 상자를 들어 올리고 보행 중에는 양손 접촉을 검사합니다. 테이블에 놓은 뒤 0.5초간 안정적인지 기록합니다. 빠른 실행으로는 관절 변환과 기존 기록을 확인할 수 있습니다.
+
+[![K1 · FetchMan 보행과 XR-1 양팔 제어 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>Mermaid 구조도 보기</summary>
 
 ```mermaid
 flowchart TB
@@ -66,7 +75,7 @@ flowchart TB
 </details>
 
 <details>
-<summary>Source files</summary>
+<summary>관련 소스와 인터페이스</summary>
 
 [`robot_state.py`](robot_state.py) · [`capture_handoff.py`](simulation/navigation/capture_handoff.py) · [`grasp_live.py`](simulation/manipulation/grasp_live.py) · [`check_results.py`](check_results.py)
 
