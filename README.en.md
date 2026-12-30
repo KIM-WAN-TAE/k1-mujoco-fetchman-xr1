@@ -24,9 +24,9 @@ In this MuJoCo task, K1 walks to a shelf, lifts a box with both hands and carrie
 
 [한국어](README.md#시스템-아키텍처) · **English**
 
-The walking and arm controllers read the same pose in different orders. Preserving physics state and matching angles by joint name lets the arms start from the pose that walking actually reached.
+The walking and grasping controllers use different joint orders. **Matching 23 angles by joint name** and restoring the MuJoCo snapshot lets the robot repeat a grasp from the same pose without walking back to the shelf.
 
-[![K1 · MuJoCo · From walking to grasping](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![K1 · MuJoCo · State transfer from walking to grasping](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>How each step works</summary>

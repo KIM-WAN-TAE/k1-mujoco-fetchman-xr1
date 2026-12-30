@@ -26,9 +26,9 @@ K1 휴머노이드가 선반까지 걸어간 뒤 상자를 양손으로 들어 �
 
 **한국어** · [English](README.en.md#system-architecture)
 
-보행 제어기와 양팔 제어기가 같은 자세를 서로 다른 순서로 읽습니다. MuJoCo의 물리 상태를 보존하고 관절값을 이름으로 전달해야 같은 자세에서 집기를 시작할 수 있습니다.
+보행과 파지 제어기는 같은 관절을 서로 다른 순서로 읽습니다. **관절 이름으로 23개 각도를 재정렬**하고 MuJoCo 상태를 복원하면, 매번 선반까지 다시 걷지 않고 같은 자세에서 집기를 반복할 수 있습니다.
 
-[![K1 · MuJoCo · 보행 제어기에서 양팔 제어기로](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+[![K1 · MuJoCo · 보행과 파지 사이의 상태 전달](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
 
 <details>
 <summary>단계별 동작 설명</summary>
