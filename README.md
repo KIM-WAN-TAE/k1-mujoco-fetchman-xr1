@@ -28,15 +28,20 @@ K1 휴머노이드가 선반까지 걸어간 뒤 상자를 양손으로 들어 �
 
 보행 제어기와 양팔 제어기가 같은 자세를 서로 다른 순서로 읽습니다. MuJoCo의 물리 상태를 보존하고 관절값을 이름으로 전달해야 같은 자세에서 집기를 시작할 수 있습니다.
 
+[![K1 · MuJoCo · 보행 제어기에서 양팔 제어기로](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+
+<details>
+<summary>단계별 동작 설명</summary>
+
 1. **선반까지 이동** · FetchMan이 연속 영상과 로봇 상태에서 이동 목표를 갱신하고 SONIC이 걸음을 제어합니다. 몸체 속도와 발 접촉이 전환 조건을 만족할 때까지 접근을 계속합니다.
 2. **물리 상태 보존** · 위치·속도·시뮬레이션 시각과 물리 계산 설정을 함께 저장합니다. 이를 복원하면 매번 처음부터 걸어오지 않아도 같은 조건에서 집기를 다시 시험할 수 있습니다.
 3. **관절 순서 변환** · 28개 입력 중 앞의 23개가 관절각입니다. `xr1_joints()`가 보행 모델의 관절 이름과 값을 짝짓고 XR-1의 순서로 다시 정렬합니다. 이름이 빠지거나 중복되면 중단합니다.
 4. **양팔 제어와 평가** · XR-1이 상자를 들어 올리고 보행 중에는 양손 접촉을 검사합니다. 테이블에 놓은 뒤 0.5초간 안정적인지 기록합니다. 빠른 실행으로는 관절 변환과 기존 기록을 확인할 수 있습니다.
 
-[![K1 · FetchMan 보행과 XR-1 양팔 제어 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>Mermaid 구조도 보기</summary>
+<summary>세부 처리 흐름 보기 · Mermaid</summary>
 
 ```mermaid
 flowchart TB

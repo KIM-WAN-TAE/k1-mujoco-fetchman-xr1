@@ -26,15 +26,20 @@ In this MuJoCo task, K1 walks to a shelf, lifts a box with both hands and carrie
 
 The walking and arm controllers read the same pose in different orders. Preserving physics state and matching angles by joint name lets the arms start from the pose that walking actually reached.
 
+[![K1 · MuJoCo · From walking to grasping](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>How each step works</summary>
+
 1. **Walk to the shelf** · FetchMan updates local waypoints from successive images and robot state. SONIC controls the gait until body speed and foot contact meet the handoff conditions.
 2. **Preserve physics** · Capture positions, velocities, simulation time and solver settings. Restoring this snapshot lets a grasp be retried from the same approach without repeating the walk.
 3. **Translate the pose** · The first 23 of 28 values are joint angles. `xr1_joints()` pairs them with navigation joint names and emits them in XR-1 order. Missing or duplicate names stop conversion.
 4. **Manipulate and evaluate** · XR-1 lifts the box. Monitor both contacts during transport and require half a second of stability after release. The quick start checks joint conversion and existing records offline.
 
-[![K1 locomotion, handoff and box placement](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>View detailed flow · Mermaid</summary>
 
 ```mermaid
 flowchart TB
